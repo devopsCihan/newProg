@@ -5,48 +5,303 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>1. Hafta Full Body Programı</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 16px; color: #111827; background: #fff; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .tab { padding: 8px 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; cursor: pointer; font-weight: 600; }
-    .tab.active { background: #111827; color: #fff; border-color: #111827; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { border-bottom: 1px solid #e2e8f0; padding: 10px 8px; text-align: left; }
-    th { font-size: 0.9rem; color: #475569; background: #f8fafc; }
-    .move-btn { background: none; border: none; padding: 0; font: inherit; color: #0f172a; text-decoration: underline; cursor: pointer; text-align: left; }
-    .move-btn:hover { color: #2563eb; }
-    .set-col { white-space: nowrap; width: 120px; font-weight: 600; }
-    .viewer { display: none; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; background: #f8fafc; }
-    .viewer.open { display: block; }
-    .viewer-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .viewer-title { font-weight: 700; font-size: 1.05rem; }
-    .back-btn { padding: 7px 12px; border: 1px solid #111827; background: #111827; color: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; }
-    .viewer img { display: block; max-width: 100%; max-height: 360px; margin: 0 auto; border-radius: 8px; background: #fff; }
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #0f172a;
+      --accent-soft: #eef2ff;
+      --link: #1d4ed8;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .header p {
+      margin: 5px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 11px 10px;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab:hover {
+      border-color: #cbd5e1;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      text-align: left;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    thead th:last-child {
+      text-align: right;
+      width: 132px;
+    }
+
+    tbody tr {
+      transition: background 0.12s ease;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .move-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .move-btn::after {
+      content: "GIF";
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--link);
+      background: var(--accent-soft);
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .move-btn:hover {
+      color: var(--link);
+    }
+
+    .sets-cell {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .viewer {
+      display: none;
+      padding: 16px;
+    }
+
+    .viewer.open {
+      display: block;
+    }
+
+    .viewer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .viewer-meta {
+      min-width: 0;
+    }
+
+    .viewer-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .viewer-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .back-btn {
+      appearance: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stage {
+      background: #0b1120;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+    }
+
+    .stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 62vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 10px; }
+      .header { padding: 14px; }
+      .tab { padding: 10px 6px; font-size: 0.82rem; }
+      thead th, tbody td { padding: 12px; }
+      thead th:last-child { width: 108px; }
+      .move-btn { font-size: 0.9rem; }
+      .badge { font-size: 0.78rem; padding: 4px 8px; }
+      .viewer-bar { flex-wrap: wrap; }
+      .back-btn { width: 100%; text-align: center; }
+    }
   </style>
 </head>
 <body>
-  <div id="table-view">
-    <div class="tabs" id="tabs"></div>
-    <table>
-      <thead>
-        <tr>
-          <th>Hareket</th>
-          <th class="set-col">Set / Tekrar</th>
-        </tr>
-      </thead>
-      <tbody id="tbody"></tbody>
-    </table>
-  </div>
-
-  <div class="viewer" id="viewer">
-    <div class="viewer-top">
-      <div class="viewer-title" id="viewer-title"></div>
-      <button class="back-btn" id="back-btn" type="button">Tabloya Dön</button>
+  <div class="app">
+    <div class="header">
+      <h1>1. Hafta Full Body Programı</h1>
+      <p>Hareket adına dokunarak GIF'i açabilirsin.</p>
     </div>
-    <img id="viewer-img" src="" alt="" />
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="panel">
+      <div id="table-view">
+        <table>
+          <thead>
+            <tr>
+              <th>Hareket</th>
+              <th>Set / Tekrar</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="viewer" id="viewer">
+        <div class="viewer-bar">
+          <div class="viewer-meta">
+            <div class="viewer-title" id="viewer-title"></div>
+            <div class="viewer-sub" id="viewer-sub"></div>
+          </div>
+          <button class="back-btn" id="back-btn" type="button">Tabloya Dön</button>
+        </div>
+        <div class="stage">
+          <img id="viewer-img" src="" alt="" />
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
-    const BASE = "https://devopscihan.github.io/newProg/"; // Google Sites embed'de gerekirse tam https:// URL ile değiştir
+    const BASE = "https://devopscihan.github.io/newProg/";
+
     const DAYS = {
       "Pazartesi (A)": [
         ["Leg Press", "3 x 12–15", "leg-press.gif"],
@@ -82,12 +337,14 @@
     const tableViewEl = document.getElementById("table-view");
     const viewerEl = document.getElementById("viewer");
     const viewerTitleEl = document.getElementById("viewer-title");
+    const viewerSubEl = document.getElementById("viewer-sub");
     const viewerImgEl = document.getElementById("viewer-img");
     const backBtnEl = document.getElementById("back-btn");
 
-    function openGif(name, file) {
+    function openGif(name, sets, file) {
       tableViewEl.style.display = "none";
       viewerTitleEl.textContent = name;
+      viewerSubEl.textContent = sets;
       viewerImgEl.src = BASE + file;
       viewerImgEl.alt = name;
       viewerEl.classList.add("open");
@@ -101,29 +358,37 @@
 
     function render() {
       tabsEl.innerHTML = "";
-      dayNames.forEach((d) => {
+      dayNames.forEach((day) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "tab" + (d === currentDay ? " active" : "");
-        btn.textContent = d;
-        btn.onclick = () => { currentDay = d; closeGif(); render(); };
+        btn.className = "tab" + (day === currentDay ? " active" : "");
+        btn.textContent = day;
+        btn.onclick = () => {
+          currentDay = day;
+          closeGif();
+          render();
+        };
         tabsEl.appendChild(btn);
       });
 
       tbodyEl.innerHTML = "";
       DAYS[currentDay].forEach(([name, sets, file]) => {
         const tr = document.createElement("tr");
+
         const tdName = document.createElement("td");
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "move-btn";
         btn.textContent = name;
-        btn.onclick = () => openGif(name, file);
+        btn.onclick = () => openGif(name, sets, file);
         tdName.appendChild(btn);
 
         const tdSets = document.createElement("td");
-        tdSets.className = "set-col";
-        tdSets.textContent = sets;
+        tdSets.className = "sets-cell";
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = sets;
+        tdSets.appendChild(badge);
 
         tr.append(tdName, tdSets);
         tbodyEl.appendChild(tr);
