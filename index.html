@@ -3,19 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1. Hafta Full Body Programı</title>
+  <title>2 Haftalık Adaptasyon Programı</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f3f5f7;
       --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --accent: #0f172a;
-      --muscle-bg: #eef2ff;
-      --muscle-ink: #1e40af;
-      --badge-bg: #f1f5f9;
-      --badge-ink: #334155;
+      --ink: #111827;
+      --muted: #5b6472;
+      --line: #e5e7eb;
+      --accent: #111827;
+      --tag-bg: #f1f5f9;
+      --tag-ink: #334155;
       --radius: 16px;
     }
 
@@ -31,7 +29,7 @@
     }
 
     .app {
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto;
     }
 
@@ -39,21 +37,22 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 18px 20px;
       margin-bottom: 12px;
     }
 
     .header h1 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
     }
 
     .header p {
-      margin: 5px 0 0;
-      font-size: 0.86rem;
+      margin: 6px 0 0;
+      font-size: 0.87rem;
       color: var(--muted);
+      line-height: 1.45;
     }
 
     .tabs {
@@ -71,14 +70,9 @@
       padding: 11px 10px;
       border-radius: 12px;
       font: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .tab:hover {
-      border-color: #cbd5e1;
     }
 
     .tab.active {
@@ -92,7 +86,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 6px 24px rgba(17, 24, 39, 0.04);
     }
 
     table {
@@ -102,35 +96,31 @@
 
     thead th {
       text-align: left;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      background: #f8fafc;
-      padding: 11px 16px;
+      background: #fafafa;
+      padding: 12px 18px;
       border-bottom: 1px solid var(--line);
     }
 
     thead th:last-child {
       text-align: right;
-      width: 138px;
+      width: 142px;
     }
 
-    tbody tr.exercise-row {
-      transition: background 0.12s ease;
-    }
-
-    tbody tr.exercise-row:hover {
-      background: #f8fafc;
+    tbody tr.row:hover {
+      background: #fafafa;
     }
 
     tbody td {
-      padding: 13px 16px;
+      padding: 15px 18px;
       border-bottom: 1px solid var(--line);
       vertical-align: top;
     }
 
-    tbody tr.exercise-row:last-child td {
+    tbody tr.row:last-child td {
       border-bottom: none;
     }
 
@@ -146,58 +136,49 @@
       color: var(--ink);
       text-align: left;
       cursor: pointer;
-      display: inline-block;
+      text-decoration: underline;
+      text-decoration-color: rgba(17, 24, 39, 0.25);
+      text-underline-offset: 4px;
     }
 
     .move-btn:hover {
-      color: #1d4ed8;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      text-decoration-color: var(--ink);
     }
 
-    .meta-line {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 8px;
+    .muscle {
       margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #374151;
     }
 
-    .muscle-tag {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--muscle-ink);
-      background: var(--muscle-bg);
-      padding: 2px 8px;
-      border-radius: 999px;
-      line-height: 1.4;
-    }
-
-    .cue-text {
-      font-size: 0.83rem;
+    .cue {
+      margin-top: 4px;
+      font-size: 0.85rem;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.5;
     }
 
-    .sets-cell {
+    .sets-col {
       text-align: right;
       white-space: nowrap;
-      padding-top: 14px;
+      padding-top: 16px;
     }
 
     .badge {
       display: inline-block;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--badge-ink);
-      background: var(--badge-bg);
+      color: var(--tag-ink);
+      background: var(--tag-bg);
       padding: 5px 10px;
       border-radius: 999px;
     }
 
     .viewer {
       display: none;
-      padding: 16px;
+      padding: 18px;
     }
 
     .viewer.open {
@@ -208,27 +189,29 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       padding-bottom: 14px;
       margin-bottom: 14px;
       border-bottom: 1px solid var(--line);
     }
 
-    .viewer-meta {
-      min-width: 0;
-    }
-
     .viewer-title {
       font-size: 1.08rem;
       font-weight: 700;
-      color: var(--ink);
     }
 
-    .viewer-sub {
-      font-size: 0.84rem;
+    .viewer-muscle {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #374151;
+      margin-top: 3px;
+    }
+
+    .viewer-cue {
+      font-size: 0.86rem;
       color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.45;
+      margin-top: 5px;
+      line-height: 1.5;
     }
 
     .back-btn {
@@ -237,7 +220,7 @@
       background: var(--accent);
       color: #ffffff;
       font: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       padding: 9px 14px;
       border-radius: 10px;
@@ -247,13 +230,13 @@
     }
 
     .stage {
-      background: #0b1120;
+      background: #0f172a;
       border-radius: 14px;
-      padding: 12px;
+      padding: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 240px;
+      min-height: 250px;
     }
 
     .stage img {
@@ -266,24 +249,23 @@
       background: #ffffff;
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 560px) {
       body { padding: 10px; }
-      .header { padding: 14px; }
+      .header { padding: 15px; }
       .tab { padding: 10px 6px; font-size: 0.82rem; }
-      thead th, tbody td { padding: 12px; }
-      thead th:last-child { width: 106px; }
-      .move-btn { font-size: 0.94rem; }
-      .badge { font-size: 0.77rem; padding: 4px 8px; }
+      thead th, tbody td { padding: 13px 14px; }
+      thead th:last-child { width: 108px; }
+      .badge { font-size: 0.76rem; padding: 4px 8px; }
       .viewer-bar { flex-direction: column; align-items: stretch; }
-      .back-btn { width: 100%; text-align: center; }
+      .back-btn { width: 100%; }
     }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="header">
-      <h1>1. Hafta Full Body Programı</h1>
-      <p>Hareket adına dokunarak GIF'i açabilir, Tabloya Dön ile geri gelebilirsin.</p>
+      <h1>2 Haftalık Adaptasyon Programı</h1>
+      <p>Bağ doku, eklem toleransı ve nöromüsküler koordinasyon için. Hareket adına dokunarak mekaniği inceleyebilirsin.</p>
     </div>
 
     <div class="tabs" id="tabs"></div>
@@ -293,7 +275,7 @@
         <table>
           <thead>
             <tr>
-              <th>Hareket &amp; Not</th>
+              <th>Hareket &amp; Biyomekanik Not</th>
               <th>Set / Tekrar</th>
             </tr>
           </thead>
@@ -303,9 +285,10 @@
 
       <div class="viewer" id="viewer">
         <div class="viewer-bar">
-          <div class="viewer-meta">
+          <div>
             <div class="viewer-title" id="viewer-title"></div>
-            <div class="viewer-sub" id="viewer-sub"></div>
+            <div class="viewer-muscle" id="viewer-muscle"></div>
+            <div class="viewer-cue" id="viewer-cue"></div>
           </div>
           <button class="back-btn" id="back-btn" type="button">Tabloya Dön</button>
         </div>
@@ -324,5 +307,217 @@
         {
           name: "Leg Press",
           sets: "3 x 12–15",
-          muscle: "Quadriceps & Kalça",
-          cue: "Ayak tabanı tam
+          muscle: "Quadriceps femoris · Gluteus maximus",
+          cue: "Sakrumun plakadan ayrıldığı nokta hareketin sınırını belirler; derinliği pelvik nötrle koru.",
+          file: "leg-press.gif"
+        },
+        {
+          name: "Chest Press Machine",
+          sets: "3 x 12–15",
+          muscle: "Pectoralis major · Anterior deltoid · Triceps",
+          cue: "Skapular retraksiyonu koruyarak it; humerus başının öne kaymasına izin verme.",
+          file: "chest-press-machine-exercise.gif"
+        },
+        {
+          name: "Lat Pulldown",
+          sets: "3 x 12–15",
+          muscle: "Latissimus dorsi · Teres major",
+          cue: "Çekişi dirseklerin aşağı-medial hattından başlat; lomber ekstansiyonla momentum üretme.",
+          file: "lat-pull-down.gif"
+        },
+        {
+          name: "Seated Cable Row",
+          sets: "3 x 12",
+          muscle: "Rhombolds · Middle trapezius · Latissimus",
+          cue: "Toraksı dik tut; omuz kuşağını yukarı taşımadan skapulaları birbirine yaklaştır.",
+          file: "seated-cable-row.gif"
+        },
+        {
+          name: "Back Extension",
+          sets: "2–3 x 12–15",
+          muscle: "Erector spinae · Gluteus maximus · Hamstrings",
+          cue: "Kalça menteşesiyle in; tepe noktada lomber omurgayı aşırı ekstansiyona zorlama.",
+          file: "back-extension.gif"
+        },
+        {
+          name: "Cable Pallof Press",
+          sets: "2–3 x 12/taraf",
+          muscle: "Transversus abdominis · Obliques",
+          cue: "Anti-rotasyon direncini kaburga-pelvis hizasını bozmadan karşıla; gövdeyi tek eksende tut.",
+          file: "PallofPress.gif"
+        }
+      ],
+      "Çarşamba (B)": [
+        {
+          name: "Standing Leg Curl",
+          sets: "3 x 12/bacak",
+          muscle: "Hamstrings (Biceps femoris, Semitendinosus)",
+          cue: "Kalça fleksiyonunu sabitleyip tek eklem diz fleksiyonu üret; tepe izometrisi tendon toleransını besler.",
+          file: "standing-leg-curl.gif"
+        },
+        {
+          name: "Incline Chest Press Machine",
+          sets: "3 x 12–15",
+          muscle: "Clavicular pectoralis · Anterior deltoid",
+          cue: "Eğim açısı subakromiyal boşluğu daraltabilir; dirsekleri gövdeyle 45° civarında tut.",
+          file: "Incline-Chest-Press-Machine.gif"
+        },
+        {
+          name: "Seated Row Machine",
+          sets: "3 x 12–15",
+          muscle: "Middle/Lower trapezius · Rhomboids",
+          cue: "Göğüs pediyle teması kesmeden çek; omuz kuşağının öne yuvarlanmasını sınırla.",
+          file: "seated-row-machine.gif"
+        },
+        {
+          name: "Shoulder Press Machine",
+          sets: "3 x 12",
+          muscle: "Deltoid · Triceps brachii",
+          cue: "Skapulohumeral ritmi korumak için kaburgaları öne açma; baş hizasında tam kontrolle bitir.",
+          file: "shoulder-press.machine.gif"
+        },
+        {
+          name: "Cable Lateral Raise",
+          sets: "2–3 x 15",
+          muscle: "Lateral deltoid · Supraspinatus",
+          cue: "Sürekli kablo gerilimini skapular düzleme yakın açıda taşı; üst trapez kompansasyonunu sınırlı tut.",
+          file: "cable-lateral-rise.gif"
+        },
+        {
+          name: "Dead Bug",
+          sets: "2–3 x 10–12/taraf",
+          muscle: "Deep core · Iliopsoas kontrolü",
+          cue: "İntra-abdominal basıncı koruyarak kontralateral uzanımı yap; belin yerden kalktığı an mesafe bitmiştir.",
+          file: "dead-bug.gif"
+        }
+      ],
+      "Cuma (C)": [
+        {
+          name: "Leg Extension",
+          sets: "2–3 x 15",
+          muscle: "Quadriceps femoris (özellikle Rectus femoris)",
+          cue: "Patellofemoral ekleme gereksiz makaslama bindirmeden akıcı tempoda çalış; son açıda sert kilitlenme.",
+          file: "leg-extension.gif"
+        },
+        {
+          name: "Standing Leg Curl (Hafif)",
+          sets: "2 x 12–15/bacak",
+          muscle: "Hamstrings · Gastrocnemius desteği",
+          cue: "Çarşambanın yorgunluk eşiğine girmeden kan akışı ve eksantrik kontrolü sürdür.",
+          file: "standing-leg-curl.gif"
+        },
+        {
+          name: "Pec Deck Machine",
+          sets: "3 x 12–15",
+          muscle: "Pectoralis major (adduksiyon hattı)",
+          cue: "Dirsek ve kalça hizasını sabit tut; kapsüler gerilimi artırmadan yatay adduksiyonda dur.",
+          file: "pec-deck-machine.gif"
+        },
+        {
+          name: "Assisted Pull-Up Machine",
+          sets: "3 x 12",
+          muscle: "Latissimus dorsi · Teres major · Brachialis",
+          cue: "Destek yükünü kontrollü azalt; omuz depresyonuyla başlayıp dirsekleri aşağı yönlendir.",
+          file: "assisted-pull-up-machine.gif"
+        },
+        {
+          name: "Cable Face Pull",
+          sets: "3 x 15",
+          muscle: "Posterior deltoid · Infraspinatus · Teres minor",
+          cue: "Eksternal rotasyon ve horizontal abduksiyonu birleştir; çeneyi geri alarak boyun fleksiyonunu önle.",
+          file: "face-pull.gif"
+        },
+        {
+          name: "Farmer Walk",
+          sets: "2 x 30–40 m",
+          muscle: "Grip · Trapezius · Quadratus lumborum",
+          cue: "Yükü gövde merkezine yakın taşı; lateral fleksiyon ve adım asimetrisi başlamadan seti tamamla.",
+          file: "farmer-walk.gif"
+        }
+      ]
+    };
+
+    const dayNames = Object.keys(DAYS);
+    let currentDay = dayNames[0];
+
+    const tabsEl = document.getElementById("tabs");
+    const tbodyEl = document.getElementById("tbody");
+    const tableViewEl = document.getElementById("table-view");
+    const viewerEl = document.getElementById("viewer");
+    const viewerTitleEl = document.getElementById("viewer-title");
+    const viewerMuscleEl = document.getElementById("viewer-muscle");
+    const viewerCueEl = document.getElementById("viewer-cue");
+    const viewerImgEl = document.getElementById("viewer-img");
+    const backBtnEl = document.getElementById("back-btn");
+
+    function openGif(item) {
+      tableViewEl.style.display = "none";
+      viewerTitleEl.textContent = `${item.name} · ${item.sets}`;
+      viewerMuscleEl.textContent = item.muscle;
+      viewerCueEl.textContent = item.cue;
+      viewerImgEl.src = BASE + item.file;
+      viewerImgEl.alt = item.name;
+      viewerEl.classList.add("open");
+    }
+
+    function closeGif() {
+      viewerEl.classList.remove("open");
+      viewerImgEl.src = "";
+      tableViewEl.style.display = "block";
+    }
+
+    function render() {
+      tabsEl.innerHTML = "";
+      dayNames.forEach((day) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab" + (day === currentDay ? " active" : "");
+        btn.textContent = day;
+        btn.onclick = () => {
+          currentDay = day;
+          closeGif();
+          render();
+        };
+        tabsEl.appendChild(btn);
+      });
+
+      tbodyEl.innerHTML = "";
+      DAYS[currentDay].forEach((item) => {
+        const tr = document.createElement("tr");
+        tr.className = "row";
+
+        const tdMain = document.createElement("td");
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "move-btn";
+        btn.textContent = item.name;
+        btn.onclick = () => openGif(item);
+
+        const muscle = document.createElement("div");
+        muscle.className = "muscle";
+        muscle.textContent = item.muscle;
+
+        const cue = document.createElement("div");
+        cue.className = "cue";
+        cue.textContent = item.cue;
+
+        tdMain.append(btn, muscle, cue);
+
+        const tdSets = document.createElement("td");
+        tdSets.className = "sets-col";
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = item.sets;
+        tdSets.appendChild(badge);
+
+        tr.append(tdMain, tdSets);
+        tbodyEl.appendChild(tr);
+      });
+    }
+
+    backBtnEl.onclick = closeGif;
+    render();
+  </script>
+</body>
+</html>
