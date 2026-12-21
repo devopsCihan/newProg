@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Hafta Full Body Programı</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 16px; color: #111827; background: #fff; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab { padding: 8px 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .tab.active { background: #111827; color: #fff; border-color: #111827; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 10px 8px; text-align: left; }
+    th { font-size: 0.9rem; color: #475569; background: #f8fafc; }
+    .move-btn { background: none; border: none; padding: 0; font: inherit; color: #0f172a; text-decoration: underline; cursor: pointer; text-align: left; }
+    .move-btn:hover { color: #2563eb; }
+    .set-col { white-space: nowrap; width: 120px; font-weight: 600; }
+    .viewer { display: none; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; background: #f8fafc; }
+    .viewer.open { display: block; }
+    .viewer-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .viewer-title { font-weight: 700; font-size: 1.05rem; }
+    .back-btn { padding: 7px 12px; border: 1px solid #111827; background: #111827; color: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .viewer img { display: block; max-width: 100%; max-height: 360px; margin: 0 auto; border-radius: 8px; background: #fff; }
+  </style>
+</head>
+<body>
+  <div id="table-view">
+    <div class="tabs" id="tabs"></div>
+    <table>
+      <thead>
+        <tr>
+          <th>Hareket</th>
+          <th class="set-col">Set / Tekrar</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="viewer" id="viewer">
+    <div class="viewer-top">
+      <div class="viewer-title" id="viewer-title"></div>
+      <button class="back-btn" id="back-btn" type="button">Tabloya Dön</button>
+    </div>
+    <img id="viewer-img" src="" alt="" />
+  </div>
+
+  <script>
+    const BASE = "gifts/"; // Google Sites embed'de gerekirse tam https:// URL ile değiştir
+    const DAYS = {
+      "Pazartesi (A)": [
+        ["Leg Press", "3 x 12–15", "leg-press.gif"],
+        ["Chest Press Machine", "3 x 12–15", "chest-press-machine-exercise.gif"],
+        ["Lat Pulldown", "3 x 12–15", "lat-pull-down.gif"],
+        ["Seated Cable Row", "3 x 12", "seated-cable-row.gif"],
+        ["Back Extension", "2–3 x 12–15", "back-extension.gif"],
+        ["Cable Pallof Press", "2–3 x 12/taraf", "PallofPress.gif"]
+      ],
+      "Çarşamba (B)": [
+        ["Standing Leg Curl", "3 x 12/bacak", "standing-leg-curl.gif"],
+        ["Incline Chest Press Machine", "3 x 12–15", "Incline-Chest-Press-Machine.gif"],
+        ["Seated Row Machine", "3 x 12–15", "seated-row-machine.gif"],
+        ["Shoulder Press Machine", "3 x 12", "shoulder-press.machine.gif"],
+        ["Cable Lateral Raise", "2–3 x 15", "cable-lateral-rise.gif"],
+        ["Dead Bug", "2–3 x 10–12/taraf", "dead-bug.gif"]
+      ],
+      "Cuma (C)": [
+        ["Leg Extension", "2–3 x 15", "leg-extension.gif"],
+        ["Standing Leg Curl (Hafif)", "2 x 12–15/bacak", "standing-leg-curl.gif"],
+        ["Pec Deck Machine", "3 x 12–15", "pec-deck-machine.gif"],
+        ["Assisted Pull-Up Machine", "3 x 12", "assisted-pull-up-machine.gif"],
+        ["Cable Face Pull", "3 x 15", "face-pull.gif"],
+        ["Farmer Walk", "2 x 30–40 m", "farmer-walk.gif"]
+      ]
+    };
+
+    const dayNames = Object.keys(DAYS);
+    let currentDay = dayNames[0];
+
+    const tabsEl = document.getElementById("tabs");
+    const tbodyEl = document.getElementById("tbody");
+    const tableViewEl = document.getElementById("table-view");
+    const viewerEl = document.getElementById("viewer");
+    const viewerTitleEl = document.getElementById("viewer-title");
+    const viewerImgEl = document.getElementById("viewer-img");
+    const backBtnEl = document.getElementById("back-btn");
+
+    function openGif(name, file) {
+      tableViewEl.style.display = "none";
+      viewerTitleEl.textContent = name;
+      viewerImgEl.src = BASE + file;
+      viewerImgEl.alt = name;
+      viewerEl.classList.add("open");
+    }
+
+    function closeGif() {
+      viewerEl.classList.remove("open");
+      viewerImgEl.src = "";
+      tableViewEl.style.display = "block";
+    }
+
+    function render() {
+      tabsEl.innerHTML = "";
+      dayNames.forEach((d) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab" + (d === currentDay ? " active" : "");
+        btn.textContent = d;
+        btn.onclick = () => { currentDay = d; closeGif(); render(); };
+        tabsEl.appendChild(btn);
+      });
+
+      tbodyEl.innerHTML = "";
+      DAYS[currentDay].forEach(([name, sets, file]) => {
+        const tr = document.createElement("tr");
+        const tdName = document.createElement("td");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "move-btn";
+        btn.textContent = name;
+        btn.onclick = () => openGif(name, file);
+        tdName.appendChild(btn);
+
+        const tdSets = document.createElement("td");
+        tdSets.className = "set-col";
+        tdSets.textContent = sets;
+
+        tr.append(tdName, tdSets);
+        tbodyEl.appendChild(tr);
+      });
+    }
+
+    backBtnEl.onclick = closeGif;
+    render();
+  </script>
+</body>
+</html>
